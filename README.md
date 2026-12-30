@@ -59,3 +59,7 @@ prism/
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+The bundled icon sets under `assets/icons/` are not covered by the MIT license.
+They keep their own licenses; see the `COPYING` file in `WhiteSur-source/`,
+`YAMIS-source/` and `nxe5-icons-source/`.

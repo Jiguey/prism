@@ -985,7 +985,7 @@ mod tests {
         let input = dir.join("long.mp4");
         // Cheap to generate (ultrafast), slow enough to re-encode at medium.
         let st = Command::new("ffmpeg")
-            .args(["-y", "-hide_banner", "-loglevel", "error", "-f", "lavfi", "-i", "testsrc=duration=20:size=640x480:rate=30"])
+            .args(["-y", "-hide_banner", "-loglevel", "error", "-f", "lavfi", "-i", "testsrc=duration=180:size=640x480:rate=30"])
             .args(["-pix_fmt", "yuv420p", "-c:v", "libx264", "-preset", "ultrafast"])
             .arg(&input)
             .status()
