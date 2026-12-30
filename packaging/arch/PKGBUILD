@@ -1,0 +1,61 @@
+# Maintainer: Jiguey
+#
+# Builds Prism from THIS checkout (no tarball), so `makepkg -si` in this
+# directory packages exactly the working tree. The version comes from the
+# repo's VERSION file (bumped by `pnpm release`), so the package version
+# always matches the app's version.
+#
+#   cd packaging/arch && makepkg -si
+#
+# The package installs /usr/bin/prism, a launcher entry and an icon, so it
+# also shows up in Prism's own Applications tab as a pacman-owned app.
+
+pkgname=prism
+pkgver=0.0.1
+pkgrel=1
+pkgdesc='Appearance, icons and everyday tools for KDE Plasma 6'
+arch=('x86_64')
+url='https://github.com/Jiguey/prism'
+license=('MIT')
+depends=('webkit2gtk-4.1' 'gtk3')
+makedepends=('rust' 'nodejs' 'pnpm' 'git')
+optdepends=(
+  'ffmpeg: Media compressor'
+  'pacman-contrib: Updates (checkupdates) and Cleaner (paccache)'
+  'paru: AUR updates'
+  'wl-clipboard: Clipboard Tools'
+  'polkit: Cleaner, Uninstaller and Disks actions that need root'
+  'udisks2: Disks (SMART, eject)'
+  'upower: Power'
+  'qt6-tools: qdbus6 for window layout and quit on close'
+  'sqlite: AI Usage (OpenCode)'
+)
+options=('!lto')
+
+# The checkout this PKGBUILD lives in (two levels up).
+_root="$(cd "$startdir/../.." && pwd)"
+
+pkgver() {
+  tr -d '[:space:]' < "$_root/VERSION"
+}
+
+build() {
+  cd "$_root"
+  pnpm install --frozen-lockfile
+  # Optimized binary with the frontend embedded; no AppImage/deb bundling.
+  pnpm tauri build --no-bundle
+}
+
+check() {
+  cd "$_root/src-tauri"
+  cargo test --release --lib --test consistency
+}
+
+package() {
+  cd "$_root"
+  install -Dm755 src-tauri/target/release/prism "$pkgdir/usr/bin/prism"
+  install -Dm644 "$startdir/prism.desktop" "$pkgdir/usr/share/applications/prism.desktop"
+  install -Dm644 "$startdir/prism.png" "$pkgdir/usr/share/icons/hicolor/128x128/apps/prism.png"
+  install -Dm644 "$startdir/prism.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/prism.svg"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

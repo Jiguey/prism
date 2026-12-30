@@ -1,0 +1,49 @@
+name: Bug report
+description: Something is broken or behaves differently than expected
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. A few details make this much faster to fix.
+        Please do not paste passwords, tokens or private addresses.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Shown at the bottom right of the Prism window.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: "Plasma version (plasmashell --version), Wayland or X11, distribution, and anything unusual about your setup."
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1.
+        2.
+        3.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Paste or drag them in. Remove anything private first.

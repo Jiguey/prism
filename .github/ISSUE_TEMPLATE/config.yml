@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or idea for discussion
+    url: https://github.com/Jiguey/prism/discussions
+    about: Not a bug? Ask in Discussions.

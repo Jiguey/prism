@@ -1,0 +1,70 @@
+name: CI
+
+# Two jobs on every push to main and every pull request:
+#   frontend  svelte-check over the Svelte/TypeScript app and a production build
+#   backend   Rust build, clippy (errors fail; the existing style warnings do not yet) and the tests
+# The backend runs in an Arch container because Prism targets Arch + KDE Plasma 6 and the PKGBUILD's
+# dependencies (webkit2gtk-4.1, gtk3) come from the Arch repositories. Newer pushes cancel obsolete runs.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_NET_RETRY: "10"
+
+jobs:
+  frontend:
+    name: svelte-check + build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run check
+      - run: pnpm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frontend-build
+          path: build
+          retention-days: 1
+
+  backend:
+    name: cargo clippy + test
+    needs: frontend
+    runs-on: ubuntu-24.04
+    container: archlinux:latest
+    steps:
+      - name: Install system packages
+        run: pacman -Syu --noconfirm base-devel git rust webkit2gtk-4.1 gtk3 librsvg
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontend-build
+          path: build   # tauri.conf.json's frontendDist
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            src-tauri/target
+          key: cargo-${{ hashFiles('src-tauri/Cargo.lock') }}
+          restore-keys: cargo-
+      - name: Clippy
+        working-directory: src-tauri
+        run: cargo clippy --all-targets --locked
+      - name: Tests (unit, integration and doctests)
+        working-directory: src-tauri
+        run: cargo test --locked

@@ -1,0 +1,33 @@
+name: Release
+
+# Push a tag such as v0.1.0 or v0.1.0-beta.1 and this builds Prism and publishes a GitHub Release
+# (a tag with a hyphen is a pre-release). The pipeline itself lives in the shared project-kit repo.
+#
+# To cut a release:
+#   pnpm release --no-build --set 0.1.0   updates VERSION, Cargo.toml, tauri.conf.json and CHANGELOG.md
+#   git commit -am "Release 0.1.0" && git tag v0.1.0-beta.1 && git push --follow-tags
+# Then approve the run if the "release" environment asks for it.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    # Pin to a tag (for example @v1) once the shared repo has one.
+    uses: Jiguey/.github/.github/workflows/release.yml@main
+    with:
+      container: archlinux:latest
+      version-file: VERSION
+      environment: release
+      setup: |
+        pacman -Syu --noconfirm base-devel git rust nodejs pnpm webkit2gtk-4.1 gtk3 librsvg
+      build: |
+        pnpm install --frozen-lockfile
+        pnpm tauri build --no-bundle
+        mkdir -p dist
+        cp src-tauri/target/release/prism "dist/prism-${GITHUB_REF_NAME}-linux-x86_64"
+      artifacts: |
+        dist/*

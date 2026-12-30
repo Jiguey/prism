@@ -1,0 +1,14 @@
+pub mod capability_map;
+pub mod compositor_blur;
+pub mod config;
+pub mod dialog_theme;
+pub mod panel_theme;
+pub mod panels;
+pub mod reload;
+pub mod task_theme;
+pub mod theme_copies;
+pub mod window_opacity;
+pub mod window_radius;
+pub mod dock_size;
+pub mod titlebar;
+pub mod decoration;

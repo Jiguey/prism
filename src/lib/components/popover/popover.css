@@ -1,0 +1,278 @@
+/*
+ * Shared primitives for tray-popover widgets. Every popover widget should
+ * build from these so the panel reads as one surface:
+ *   .pv-card      rounded container (one per logical group)
+ *   .pv-row       horizontal label / control row inside a card
+ *   .pv-sub       secondary text under a row label
+ *   .pv-divider   1px separator between rows
+ *   .pv-chips     wrapping grid of pill buttons; .pv-chip / .pv-chip.active
+ *   .pv-switch    toggle (input + span)
+ *   .pv-hint      small dim helper text
+ *   .pv-disclosure  "> Options" style expander button
+ *   .pv-tiles     grid of stat tiles; .pv-tile with .pv-tile-label / .pv-tile-value
+ *   .pv-bar       thin progress bar track; .pv-bar > i { width:% }
+ */
+
+.pv-card {
+  background: var(--pv-card);
+  border: 1px solid var(--pv-border);
+  border-radius: 14px;
+  padding: 0.3rem 0.9rem;
+}
+
+.pv-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0;
+  font-size: 0.92rem;
+}
+.pv-row > .pv-grow {
+  flex: 1;
+  min-width: 0;
+}
+.pv-row .pv-value {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.pv-sub {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  margin-top: 0.1rem;
+}
+.pv-divider {
+  height: 1px;
+  background: var(--pv-border);
+  margin: 0.2rem 0;
+}
+.pv-hint {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  padding: 0.2rem 0 0.5rem;
+}
+
+.pv-chips {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.45rem;
+  padding: 0.25rem 0;
+}
+.pv-chip {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.5rem 0.4rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: var(--pv-chip);
+  color: var(--text);
+  cursor: pointer;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pv-chip:hover {
+  background: var(--pv-chip-hover);
+}
+.pv-chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.pv-chip:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.pv-switch {
+  position: relative;
+  width: 46px;
+  height: 26px;
+  flex-shrink: 0;
+}
+.pv-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+.pv-switch span {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--pv-chip);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.pv-switch span::before {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  left: 2px;
+  top: 2px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  transition: transform 0.15s;
+}
+.pv-switch input:checked + span {
+  background: var(--accent);
+}
+.pv-switch input:checked + span::before {
+  transform: translateX(20px);
+}
+.pv-switch input:disabled + span {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.pv-disclosure {
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  background: none;
+  border: none;
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+}
+.pv-disclosure::before {
+  content: "›";
+  display: inline-block;
+  color: var(--text-dim);
+  transition: transform 0.15s;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+.pv-disclosure.open::before {
+  transform: rotate(90deg);
+}
+
+.pv-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+  padding: 0.3rem 0 0.5rem;
+}
+.pv-tile {
+  background: var(--pv-chip);
+  border-radius: 12px;
+  padding: 0.7rem 0.5rem;
+  text-align: center;
+}
+.pv-tile-label {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem;
+}
+.pv-tile-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-top: 0.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pv-bar {
+  flex: 1;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--pv-chip);
+  overflow: hidden;
+}
+.pv-bar > i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 0.4s;
+}
+.pv-bar > i.warn {
+  background: var(--warn);
+}
+.pv-bar > i.danger {
+  background: var(--danger);
+}
+
+.pv-section-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.pv-btn {
+  font: inherit;
+  font-size: 0.86rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid var(--pv-border);
+  background: var(--pv-chip);
+  color: var(--text);
+  cursor: pointer;
+}
+.pv-btn:hover {
+  background: var(--pv-chip-hover);
+}
+.pv-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.pv-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.pv-btn.danger {
+  color: var(--danger);
+}
+
+.pv-kv {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  padding: 0.25rem 0 0.25rem 1.6rem;
+  color: var(--text-dim);
+}
+.pv-kv b {
+  color: var(--text);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.pv-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.pv-pill::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.pv-pill.ok {
+  color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 15%, transparent);
+}
+.pv-pill.warn {
+  color: var(--warn);
+  background: color-mix(in srgb, var(--warn) 15%, transparent);
+}
+.pv-pill.danger {
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 15%, transparent);
+}

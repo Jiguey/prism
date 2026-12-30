@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Description": "Prism window decoration: exact title bar height, SVG button icons, own colours",
+        "EnabledByDefault": true,
+        "Id": "org.kde.prismdecoration",
+        "Name": "Prism"
+    },
+    "org.kde.kdecoration3": {
+        "blur": false,
+        "recommendedBorderSize": "None",
+        "styles": ["shadow", "titled"]
+    }
+}

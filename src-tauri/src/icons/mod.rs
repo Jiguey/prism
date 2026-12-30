@@ -1,0 +1,10 @@
+pub mod decorations;
+pub mod discovery;
+pub mod dock_override;
+pub mod folders;
+pub mod mimetypes;
+pub mod overrides;
+pub mod studio;
+pub mod themes;
+pub mod wizard;
+pub mod tray;

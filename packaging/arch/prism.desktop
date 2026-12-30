@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Prism
+GenericName=Desktop toolkit
+Comment=Appearance, icons and everyday tools for KDE Plasma
+Exec=prism
+Icon=prism
+Terminal=false
+Categories=Settings;DesktopSettings;
+Keywords=icons;theme;tray;monitor;plasma;
+StartupWMClass=prism

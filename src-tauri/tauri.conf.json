@@ -1,0 +1,54 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "prism",
+  "version": "0.0.30",
+  "identifier": "io.github.jiguey.prism",
+  "build": {
+    "beforeDevCommand": "pnpm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "pnpm run build",
+    "frontendDist": "../build"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Prism",
+        "width": 1120,
+        "height": 960
+      }
+    ],
+    "security": {
+      "csp": null,
+      "assetProtocol": {
+        "enable": true,
+        "scope": [
+          "/usr/share/icons/**",
+          "/usr/share/pixmaps/**",
+          "/usr/share/applications/**",
+          "$HOME/.local/share/icons/**",
+          "$HOME/.icons/**",
+          "$HOME/.local/share/applications/**",
+          "/usr/share/aurorae/**",
+          "$HOME/.local/share/aurorae/**",
+          "/opt/**",
+          "/var/lib/flatpak/**",
+          "$HOME/.local/share/flatpak/**",
+          "/usr/lib/**",
+          "/usr/lib64/**",
+          "/mnt/**"
+        ]
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  }
+}

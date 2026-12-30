@@ -1,0 +1,23 @@
+id = "hello-clock"
+name = "Hello clock"
+description = "Example extension: shows the time, a toggle and a button."
+version = "0.1.0"
+category = "tools"
+author = "Prism contributors"
+
+permissions = [
+  "files_write:~/.local/share/prism/modules/hello-clock",
+  "run:./state.sh, ./action.sh",
+]
+
+[state]
+command = ["./state.sh"]
+interval_secs = 5
+
+[[actions]]
+id = "toggle"
+command = ["./action.sh", "toggle", "{value}"]
+
+[[actions]]
+id = "ping"
+command = ["./action.sh", "ping"]
